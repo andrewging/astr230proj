@@ -1,0 +1,174 @@
+<html>
+  
+<title>Decomposing Jupiter's Atmosphere:
+    A Spectroscopic Comparison of its Belts and Zones
+</title>
+<body bgcolor="#e8e8df" link="#005023" alink="#709000" vlink="#f000f0">
+<center> 
+    <h2> 
+        Decomposing Jupiter's Atmosphere: A Spectroscopic Comparison of its Belts and Zones
+    </h2>
+</center>
+</body> 
+<p>
+    <b>
+        By:
+    </b>
+    Andrew Gingerich, Rice University, Andrew.Gingerich@rice.edu
+</p>
+
+<p>
+<b> Background and Motivations:</b>
+</p>
+<p>
+    This project was completed as a part of the Spring 2026 ASTR 230 class at Rice University.
+    So why Jupiter? Well, for one, planets are awesome! Jupiter in particular 
+    is incredibly visually distinct because of its colorful belts and zones. 
+    These exist because of the planet's rapid rotation -- about 28 faster than Earth's!
+    One day on Jupiter is just under 10 hours long. This rapid rotation splits its
+    atmospheric convenction into many narrow cells, creating alternating bands of rising and sinking gas.
+    The rising gas are zones, characterized by bright, high ammonia-ice clouds. The sinking gas are belts,
+    which are darker, deeper clouds exposed by thinner ammonia coverage. We will focus on the southern hemisphere
+    of Jupiter in this project, particularly the South Tropical Zone (STZ), South Equatorial Belt (SEB) and the
+    Equatorial Zone (EZ). 
+    <p>
+    <figure>
+        <img src="jupiter-belts-bands-zones.jpg"
+    alt="Jupiter's belts and zones" width="400" height="400">
+        <figcaption>Image Credit: Pete Lawrence</figcaption>
+    <p>
+    In terms of chemical compounds, methane (CH4) and ammonia (NH3) are the most prominent in Jupiter's atmosphere
+    and easily detectable in the optical. Methane in particular is our focus here, characterized by two deep absorption bands
+    at 6190Å and 7270Å.
+    </p>
+</p>
+<p>
+    <b>Main Question:</b>
+</p>
+<p> 
+     Can we spatially resolve Jupiter by studying methane absorption?
+</p>
+<p>
+    <b>Hypothesis:</b>
+</p>
+<p>
+    In theory, yes! We know the clouds in the belts sit lower than those in the zones. If methane is well-mixed
+    in the atmosphere, then the longer a photon's path length through the atmosphere, the deeper the absorption. 
+    Thus, we expect to see deeper absorption in belts than in zones. 
+</p>
+<p>
+    <b>Instrumental Configuration/Targets:</b>
+</p>
+<p>
+    We observed Jupiter on the night of February 27, 2026 using the Lhires III Shelyak spectrograph on the 16" f/10 Meade LX200-GPS telescope
+    at the Rice University Campus Observatory in Houston, Texas. 
+    <a href="https://www.ruf.rice.edu/~ruco/users.html" target="_blank">More telescope information here.</a>
+    We used a low resolution grating configuration with a 23 micron slit oriented N-S along the the planet. 
+    This allowed us a wavelength range of around 5400Å to 7500Å, which covers the two methane absorption bands of interest. We took 5-6 exposures of 50 seconds each
+    of Jupiter at 3 positions across the planet. The slit remained vertical but this allowed us to capture the center, edge and halfway between the center and edge of the planet.
+    We used the cleanest 3 exposures from each position and median combined them for our final spectra. We also took a 15 second exposure of our moon to check solar lines. 
+</p>
+<p>
+    <b>Data Reduction:</b>
+</p>
+<p>
+    We followed a standard IRAF data reduction pipeline. This included standard bias/dark subtraction and flat fielding. We wavelength calibrated using our NeAr lamp. From there, we median combined our cleanest exposures
+    from each position to get a final image, which we then extracted 1D spectra from. These were normalized by fitting a low order polynomial to the continuum and dividing by it. We also normalized our moon spectrum to check for solar lines.
+    See below for an example of a raw image from each of our 3 positions. 
+</p>
+<p>
+    <img src="rawdata.png" alt="Raw images of Jupiter at 3 positions" width="960" height="540">
+</p>
+<p>
+    For the sake of transparency, we note the dark, horizontal line that cuts through the middle of the data. 
+    This is not a feature of Jupiter and is instead a detector error. Removing it is possible but reduces the
+    information we get from our exposures significantly as it requires unique, custom scaling while only affecting
+    a small portion of the data in the first place. Thus, we ignore it, and focus on the belts and zones clearly distinguishable below
+    this line, hence our emphasis on the southern hemisphere of Jupiter. Below we find the cleaner, reduced data before spectral extraction.
+</p>
+<p>
+    <img src="newreduceddata.png" alt="Reduced images of Jupiter at 3 positions" width="960" height="540">
+</p>
+<p>
+    Zooming in on this reduced data to isolate our y-values of interest, we clearly see how much cleaner the bottom, reduced image is then the top,
+    raw image. Also visible are the belts and zones of interest. Note in particular the dark, broad band distinguished by the red signifiers which we 
+    assume to be the South Equatorial Belt (SEB). The bright band above it is likely the Equatorial Zone (EZ) and the bright band below it is likely the South Tropical Zone (STZ).
+</p>
+<p>
+    <img src="zoomed.png" alt="Zoomed in reduced images of Jupiter at 3 positions" width="960" height="540">
+</p>
+<p>
+    We then define our apertures so that they cut across each of these regions. The exact centers and widths varied across each position. For the center position, we defined 3 apertures, one on each region, with widths of 11 pixels. 
+    For the position between the center and edge, we also defined 3 apertures, and had a spatial width of 9 pixels. For the edge position, we were unable to capture a clean aperture of the STZ, but snagged the SEB and EZ, with widths of 5 pixels. Below is an example of the apertures we defined for the center position.
+</p>
+<p>
+    <img src="apertures.png" alt="Defined apertures for center position" width="960" height="540">
+</p>
+<p>
+    Note the next image to see the extracted spectra, before and after normalization, of the EZ at the center position. Note that we applied a smoothing function for visibility; the methane absorption bands are extremely visible and will be noted shortly.
+</p>
+<p>
+    <img src="spectra.png" alt="Extracted spectra of EZ at center position" width="960" height="540">
+</p>
+<p>
+    There are several lines to acknowledge here. Our main focus is on the methane bands at 6190Å and 7270Å. The main other Jovian feature is the 6450Å ammonia absorption band. We also note several solar/telluric features. Notably, the sodium doublet at 5890Å and 5896Å, the H-alpha line at 6563Å, the oxygen absorption band at 6867Å, and a potential H20 band around 7100Å. 
+    We see these in our moon spectrum as well, confirming their solar/telluric origin.
+</p>
+<p>
+    <img src="linesofnote.png" alt="Notable absorption lines with labels" width="960" height="540">
+</p>
+<p>
+    <b>Analysis:</b>
+</p>
+<p>
+    For our analysis, we dealt with the equivalent widths of the methane absorption bands. The equivalent width is a measure of the strength of an absorption line, defined as the width of a rectangle that has the same area as the absorption feature and a height equal to the continuum level. This measurement was repeated several times for each band, with different continuum and line boundaries, to get a sense of the uncertainty in our measurements. 
+    We then averaged our equivalent widths and applied a µ-correction to our measurements to account for the different path lengths of photons through the atmosphere at different positions across the planet. This correction is defined as µ = cos(θ), where θ is the angle between the normal to the planet's surface and the line of sight. This is necessary because at the limb, photons travel through a much longer
+    path length through the atmosphere, which would lead to deeper absorption and thus larger equivalent widths. Since our analysis is entirely comparative, these subtleties matter for the sake of rigor. 
+</p>
+<p>
+    After these corrections, we first compared the equivalent widths of the 6190Å and 7270Å methane bands across the STZ and the SEB. The results are below. 
+</p>
+<p>
+    <img src="result1.png" alt="Equivalent widths of 6190Å methane band across STZ and SEB" width="960" height="540">
+</p>
+<p>
+    <img src="result2.png" alt="Equivalent widths of 7270Å methane band across STZ and SEB" width="960" height="540">
+</p>
+<p>
+    For both absorption bands, after propagating our uncertainties, we find we have a statistical significance over 5 sigma, with the belts showing deeper absorption than the zones. This is consistent with our hypothesis and the understanding that the belts sit lower in the atmosphere than the zones, thus leading to a longer path length through the methane and deeper absorption.
+    The results get murky, however, when we compare the equivalent widths of the methane bands across the SEB and the EZ. The results are below.
+</p>
+<p>
+    <img src="result3.png" alt="Equivalent widths of 6190Å methane band across SEB and EZ" width="960" height="540">
+</p>
+<p>
+    <img src="result4.png" alt="Equivalent widths of 7270Å methane band across SEB and EZ" width="960" height="540">
+</p>
+<p>
+    In this comparison, our statistical significance is much lower, and fails to clear the 5 sigma threshold. Thus, we can not confidently say there is a difference in methane absorption between the SEB and the EZ. This is slightly surprising and may be due to a variety of factors. 
+    For one, we made the assumption earlier that methane was well-mixed and path length alone would account for absorption differences. There may in fact be other atmospheric dynamics at play, such as cloud top height, haze opacity or pressure level that we failed to account for. These snags would cause the two regions to be less distinguishable, simply weakening our contrast. 
+    Another possiblity is that our data was either not abundant enough or skewed in one of the data reduction steps. With only 3 utilized exposures per position, there is a lot more room to get a fluke result, and the fact that we had to ignore the top half of our data due to the detector error means we had less data to work with in the first place. Additional measurements being
+    extremely diligent to dither so that the detector error does not affect our data would be a great next step to see if this result holds. Furthermore, many of the data reduction steps involved a lot of manual tweaking, such as defining the apertures and fitting the continuum. This leaves a lot of room for human error and bias to affect our results. 
+</p>
+<p>
+    <b>Conclusion:</b>
+</p>
+<p>
+    In conclusion, we find mixed results on our ability to spatially resolve Jupiter by studying methane absorption alone. We find a statistically significant difference in the equivalent widths of the methane absorption bands between the SEB and the STZ, consistent with our understanding of the belts sitting lower in the atmosphere than the zones. 
+    However, we fail to find a statistically significant difference in the equivalent widths of the methane absorption bands between the SEB and the EZ, which may be due to a variety of factors such as other atmospheric dynamics or issues with our data. Future work should focus on gathering more data and being diligent to avoid the detector error to see if this result holds.
+</p>
+<p>
+    <b>References:</b>
+    <ul>
+        <li>
+            <a href="https://www.ruf.rice.edu/~ruco/users.html" target="_blank">Rice University Campus Observatory</a>
+        </li>
+        <li>
+            Ingersoll, A. P.; Dowling, T. E.; Gierasch, P. J. "Dynamics of Jupiter's Atmosphere". In Bagenal, Dowling & McKinnon (2004).
+        </li>
+        <li>
+            Lawrence, P. (2024, August 5). How to observe Jupiter’s belts and zones. BBC Sky at Night Magazine. https://www.skyatnightmagazine.com/advice/observe-jupiter-belts-zones 
+        </li>
+    </ul>
+</p>
+</html>
